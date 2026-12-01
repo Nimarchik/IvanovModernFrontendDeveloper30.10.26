@@ -7,36 +7,57 @@ export async function getPeople(url) {
   const list = document.createElement('ul');
   list.classList.add('ulPeople');
 
-
   arr.forEach(item => {
-    const items = document.createElement('li');
-    const title = document.createElement(`h6`);
-    const eyeColor = document.createElement('p');
-    const gender = document.createElement('p');
-    const heirColor = document.createElement('p');
+    const person = createPerson(item)
+    console.log(person);
 
-
-    addClass(items, 'ulPeopleItem');
-    addClass(title, 'ulPeopleTitle');
-    addClass(eyeColor, 'ulPeopleEyeColor');
-    addClass(gender, 'ulPeopleGender');
-
-
-    eyeColor.textContent = `Цвет глаз: ${item.eye_color}`
-    title.textContent = `Имя: ${item.name}`;
-    gender.textContent = `Пол: ${item.gender}`
-    items.appendChild(title);
-    items.appendChild(eyeColor);
-    items.appendChild(gender)
-
-    list.appendChild(items);
+    list.appendChild(person);
   })
 
   return people.appendChild(list);
-
 }
 
-function addClass(nameItem, nameClass) {
-  return nameItem.classList.add(nameClass)
+
+function createPerson(item) {
+  const items = document.createElement('li');
+  const title = document.createElement(`h6`);
+
+  const eyeColor = createInfo(`Цвет глаз: ${item.eye_color}`, 'ulPeopleEyeColor')
+  const gender = createInfo(`Пол: ${item.gender}`, 'ulPeopleGender')
+  const hairColor = createInfo(`Цвет волос: ${item.hair_color}`, 'ulPeopleHeirColor')
+  const height = createInfo(`Рост: ${item.height}`, 'ulPeopleHeight')
+  const mass = createInfo(`Вес: ${item.mass}`, 'ulPeopleMass')
+  const homeworld = createInfo()
+  getHomeworld(homeworld, item.homeworld)
+
+
+  items.classList.add('ulPeopleItem');
+  title.classList.add('ulPeopleTitle');
+
+  title.textContent = `Имя: ${item.name}`;
+
+  items.appendChild(title);
+  items.appendChild(eyeColor)
+  items.appendChild(gender)
+  items.appendChild(hairColor)
+  items.appendChild(height)
+  items.appendChild(mass)
+  items.appendChild(homeworld)
+
+  return items;
 }
 
+function createInfo(text, className) {
+  const element = document.createElement('p');
+
+  element.classList.add(className);
+  element.textContent = text;
+
+  return element
+}
+
+async function getHomeworld(tag, url) {
+  const data = await getData(url);
+
+  return tag.textContent = `Родом с ${data.name}`
+}
