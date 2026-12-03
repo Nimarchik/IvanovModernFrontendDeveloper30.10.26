@@ -9,7 +9,6 @@ export async function getPeople(url) {
 
   arr.forEach(item => {
     const person = createPerson(item)
-    console.log(person);
 
     list.appendChild(person);
   })
@@ -47,7 +46,7 @@ function createPerson(item) {
   return items;
 }
 
-function createInfo(text, className) {
+export function createInfo(text, className) {
   const element = document.createElement('p');
 
   element.classList.add(className);
