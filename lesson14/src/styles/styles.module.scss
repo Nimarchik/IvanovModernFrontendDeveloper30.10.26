@@ -1,0 +1,24 @@
+body, html, * {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+  background-color: black;
+  height: 500px;
+  width: 100px;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none
+}
+
+
+@import '../components/LeftNav/LeftNav.module';
