@@ -1,0 +1,46 @@
+html,
+body,
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.memImg {
+  width: 500px;
+  height: 500px;
+  margin-bottom: 40px;
+}
+
+.listEmoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.listEmojiItem {
+  cursor: pointer;
+  font-size: 30px;
+}
+
+.show {
+  display: block;
+  font-size: 40px;
+}
+
+.hide {
+  display: none;
+}/*# sourceMappingURL=index.module.css.map */
